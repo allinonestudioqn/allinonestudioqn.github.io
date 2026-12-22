@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReceiptShelf: Receipt Scanner</title>
+<meta name="description" content="Scan paper receipts, see item prices and track your spending. Receipts are read and stored on your phone.">
+<meta name="theme-color" content="#00695c">
+<meta property="og:title" content="ReceiptShelf: Receipt Scanner">
+<meta property="og:description" content="Scan paper receipts, see item prices and track your spending. Receipts are read and stored on your phone.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+  <a class="brand" href="#main"><img src="favicon.svg" alt="" width="36" height="36">ReceiptShelf</a>
+  <nav aria-label="Sections"><span class="pill" aria-hidden="true"></span><a href="#scan">Scan</a><a href="#check">Check</a><a href="#track">Track</a><a href="#prices">Prices</a><a href="#budgets">Budgets</a><a href="#export">Export</a><a href="#plans">Plans</a><a href="#privacy">Privacy</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="in">
+  <div>
+    <h1>Paper receipts, sorted on your phone</h1>
+    <p>Scan a receipt and ReceiptShelf reads the store, items, tax and total. Then see what you spend, and which prices went up.</p>
+    <div class="btns"><a class="btn" href="#scan">See how it works</a><a class="btn line" href="privacy.html">Privacy policy</a></div>
+    <small>For Android. Coming soon to Google Play.</small>
+  </div>
+  <div class="scene"><div class="phone a"><img src="img/receipts.webp" width="720" height="1513" alt="ReceiptShelf showing a month of receipts"></div><div class="phone b"><img src="img/categories.webp" width="720" height="1513" alt="Spending by category as a ring chart"></div></div>
+</div><div class="shelf" aria-hidden="true"></div></div>
+<div class="intro"><div class="in"><h2>How to use ReceiptShelf</h2><p>Six things you can do, shown on real screens from the app. The receipts in the pictures are sample data.</p></div></div>
+<section class="step" id="scan" style="--g:#e0f3ee"><div class="in">
+  <div><h2>Scan a receipt</h2><p class="say">Lay it flat in good light and point the camera at it. The text is read on your phone.</p>
+  <ol class="notes"><li><b>Scan receipt</b>Opens the scanner. Keep the whole receipt in the frame.</li><li><b>Gallery</b>Already took a photo? Pick it here instead.</li><li><b>This month so far</b>Your total, and what is left of your budget.</li></ol></div>
+  <div class="phone"><img src="img/receipts.webp" width="720" height="1513" alt="Receipts tab with the month total, categories and a Scan receipt button" loading="lazy"><span class="pin" aria-hidden="true" style="left:97%;top:81%">1</span><span class="pin" aria-hidden="true" style="left:67%;top:3.6%">2</span><span class="pin" aria-hidden="true" style="left:2.5%;top:24%">3</span></div>
+</div></section>
+<section class="step" id="check" style="--g:#fbe9df"><div class="in">
+  <div><h2>Check it, then save</h2><p class="say">Store, date, items, tax and total are filled in for you. Fix anything that was misread before you save.</p>
+  <ol class="notes"><li><b>Category</b>Picked from the store name. Tap Change to use another.</li><li><b>Items and prices</b>Edit a name or a price, and add or remove items.</li><li><b>Save</b>The app points out fields that need a fix first.</li></ol></div>
+  <div class="phone"><img src="img/edit.webp" width="720" height="1513" alt="Edit receipt screen with store, category, date and items" loading="lazy"><span class="pin" aria-hidden="true" style="left:97%;top:26%">1</span><span class="pin" aria-hidden="true" style="left:50%;top:55%">2</span><span class="pin" aria-hidden="true" style="left:76%;top:3.6%">3</span></div>
+</div></section>
+<section class="step" id="track" style="--g:#e3ebfb"><div class="in">
+  <div><h2>See where the month went</h2><p class="say">The Dashboard adds up every receipt, by month, category and store.</p>
+  <ol class="notes"><li><b>Compared with last month</b>Know early if you are spending faster than usual.</li><li><b>What changed</b>A short note on the category that moved most.</li><li><b>Last 6 months</b>See each month next to the others.</li></ol></div>
+  <div class="phone"><img src="img/overview.webp" width="720" height="1513" alt="Dashboard overview with the month total and a six-month chart" loading="lazy"><span class="pin" aria-hidden="true" style="left:97%;top:31%">1</span><span class="pin" aria-hidden="true" style="left:2.5%;top:56%">2</span><span class="pin" aria-hidden="true" style="left:2.5%;top:74%">3</span></div>
+</div></section>
+<section class="step" id="prices" style="--g:#d9f5ec"><div class="in">
+  <div><h2>Notice when prices go up</h2><p class="say">ReceiptShelf remembers what you paid for each item, so you can compare with last time.</p>
+  <ol class="notes"><li><b>Went up, went down</b>How many items changed price this month.</li><li><b>Cheaper at</b>Items you bought for less at another store.</li><li><b>Old price and new price</b>Compared at the same store.</li></ol></div>
+  <div class="phone"><img src="img/prices.webp" width="720" height="1513" alt="Prices tab listing items that went up" loading="lazy"><span class="pin" aria-hidden="true" style="left:2.5%;top:27%">1</span><span class="pin" aria-hidden="true" style="left:97%;top:36%">2</span><span class="pin" aria-hidden="true" style="left:55%;top:46%">3</span></div>
+</div></section>
+<section class="step" id="budgets" style="--g:#fdf0cf"><div class="in">
+  <div><h2>Set a budget that warns you</h2><p class="say">Give the month a limit, or each category its own. Get an alert as you get close.</p>
+  <ol class="notes"><li><b>Left to spend</b>And where you will end the month at this pace.</li><li><b>Over budget</b>Categories over their limit turn red. Category budgets are part of Pro.</li></ol></div>
+  <div class="phone"><img src="img/budgets.webp" width="720" height="1513" alt="Budgets tab with a monthly budget and category budgets" loading="lazy"><span class="pin" aria-hidden="true" style="left:82%;top:32%">1</span><span class="pin" aria-hidden="true" style="left:60%;top:51%">2</span></div>
+</div></section>
+<section class="step" id="export" style="--g:#ece6fb"><div class="in">
+  <div><h2>Take your receipts anywhere</h2><p class="say">Send one receipt, or export a whole month or year from Settings.</p>
+  <ol class="notes"><li><b>Pick a format</b>Plain text and JSON are free. PDF, CSV for Excel and Google Sheets, and QIF for Quicken come with Pro.</li><li><b>Share or save</b>Send it to another app, or save the file where you want.</li></ol></div>
+  <div class="phone"><img src="img/export.webp" width="720" height="1513" alt="Export sheet with PDF, CSV, QIF, JSON and plain text" loading="lazy"><span class="pin" aria-hidden="true" style="left:2.5%;top:57%">1</span><span class="pin" aria-hidden="true" style="left:97%;top:57%">2</span></div>
+</div></section>
+<section class="plans" id="plans"><div class="in">
+  <h2>Free to start, Pro when you need more</h2>
+  <div class="two">
+    <div class="free"><h3>Free</h3><ul><li>Up to 10 receipts</li><li>Dashboard and price history</li><li>One monthly budget</li><li>Export to plain text and JSON backup</li></ul></div>
+    <div class="pro"><h3>ReceiptShelf Pro</h3><ul><li>Unlimited receipts</li><li>Budgets for each category, with alerts</li><li>Export to PDF, CSV and QIF</li></ul></div>
+  </div>
+  <p class="fine">Pro is a yearly subscription through Google Play that renews until you cancel. Google Play shows the price before you subscribe. If you cancel, the receipts you saved stay on your phone.</p>
+</div></section>
+<section class="private" id="privacy"><div class="in">
+  <div class="txt"><h2>Your receipts stay with you</h2><p>No account, no ads and no server. Receipts are read and stored on your phone, and we never receive them. The policy also explains the technical data Google's scanning library sends.</p><a class="btn" href="privacy.html">Read the privacy policy</a></div>
+  <div class="phone"><img src="img/settings.webp" width="720" height="1513" alt="Settings showing that receipts are stored only on this phone" loading="lazy"></div>
+</div></section>
+</main>
+<footer><div class="in">
+  <div>© 2026 Allinonestudio. ReceiptShelf is a record-keeping tool, not tax advice.</div>
+  <div><a href="privacy.html">Privacy policy</a> · <a href="mailto:allinonestudioqn@gmail.com">allinonestudioqn@gmail.com</a></div>
+</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
