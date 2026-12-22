@@ -1,0 +1,175 @@
+/* Sóc Bi Học Toán site. Sky, leaf, chestnut and berry come from the app; the road is the app's lesson map. */
+@font-face{font-family:Baloo;src:url(fonts/baloo-2-latin-wght-normal.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Baloo;src:url(fonts/baloo-2-vietnamese-wght-normal.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam";src:url(fonts/be-vietnam-pro-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Be Vietnam";src:url(fonts/be-vietnam-pro-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Be Vietnam";src:url(fonts/be-vietnam-pro-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Be Vietnam";src:url(fonts/be-vietnam-pro-vietnamese-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam";src:url(fonts/be-vietnam-pro-vietnamese-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam";src:url(fonts/be-vietnam-pro-vietnamese-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+:root{color-scheme:light;--ink:#17233f;--soft:#44506b;--sky:#1f5fa8;--leaf:#2e6b1f;--nut:#b34700;--berry:#9c2f6b;--sun:#ffc94d;--night:#15294f;--line:#d8e1ee;--spring:cubic-bezier(.3,1.35,.5,1);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Be Vietnam",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--sky);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--nut);outline-offset:3px;border-radius:8px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1,h2,h3{font-family:Baloo,"Be Vietnam",system-ui,sans-serif;line-height:1.15;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,72px);letter-spacing:-.01em;line-height:1.08}
+h2{font-size:clamp(31px,3.8vw,48px)}
+.in{max-width:1180px;margin:auto;padding-inline:20px}
+.skip{position:absolute;left:-999px;top:8px;z-index:9;background:#fff;padding:10px 16px;border-radius:10px}
+.skip:focus{left:10px}
+
+/* Header: the pill slides to the section on screen, the line below fills as you read */
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:20px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font:800 22px/1 Baloo,"Be Vietnam",sans-serif;color:var(--ink);text-decoration:none;flex:none}
+.top nav{position:relative;display:flex;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{position:relative;z-index:1;flex:none;display:flex;align-items:center;height:44px;padding:0 16px;color:var(--soft);font-weight:600;font-size:15.5px;text-decoration:none;border-radius:22px;transition:color .25s}
+.top nav a:hover{color:var(--ink)}
+.top nav a.on{color:#fff}
+.top nav a:focus-visible{outline-offset:-3px}
+.pill{position:absolute;z-index:0;top:4px;left:0;height:36px;width:0;border-radius:18px;background:var(--sky);transition:transform .5s var(--ease),width .5s var(--ease)}
+.read{position:absolute;left:0;bottom:-2px;width:100%;height:4px;background:var(--sun);transform:scaleX(0);transform-origin:0 0}
+@media(max-width:900px){
+  html{scroll-padding-top:120px}
+  .top .in{flex-wrap:wrap;height:auto;gap:0;padding-top:10px}
+  .brand{width:100%}
+  .top nav{margin:4px -20px 4px;padding:0 8px;width:calc(100% + 40px)}
+}
+
+/* Phone and its numbered pins */
+.phone{position:relative;width:min(100%,300px);background:#1a2238;border-radius:42px;padding:9px;box-shadow:0 0 0 1px #48557a inset,0 30px 50px -22px rgba(23,35,63,.55)}
+.phone img{border-radius:34px;width:100%}
+.pin,.notes li::before{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sun);color:#2b1c00;font:800 18px/1 Baloo,sans-serif}
+.pin{position:absolute;margin:-17px 0 0 -17px;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(23,35,63,.4)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:27px;background:var(--nut);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 5px 0 #7f3300;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #7f3300}
+.btn:active{transform:translateY(5px);box-shadow:none}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 5px 0 #a9c6e4}
+.btn.alt:hover{box-shadow:0 3px 0 #a9c6e4}
+
+/* Hero: the app's sky and hills */
+.hero{position:relative;background:linear-gradient(#8fd0ff,#d9f0ff 78%);overflow:hidden}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:690px}
+.hero .say{padding-block:36px 150px}
+.hero p{font-size:clamp(18px,1.6vw,21px);max-width:29em;margin:18px 0 28px;color:#1f3052}
+.hero small{display:block;margin-top:20px;font-size:15px;color:#1f3052}
+.scene{position:relative;height:600px;align-self:end}
+.scene .phone{position:absolute;width:262px;box-shadow:0 0 0 1px #48557a inset,0 12px 18px -12px rgba(23,35,63,.5);animation:rise .9s var(--ease) both}
+.scene .a{left:6%;top:4px;z-index:2}
+.scene .b{right:0;top:84px;width:226px;animation-delay:.12s}
+.scene .soc{position:absolute;z-index:3;left:-74px;bottom:8px;width:176px;animation:rise .8s .3s var(--spring) both}
+@keyframes rise{from{transform:translateY(120px);opacity:0}}
+.sun{position:absolute;right:6%;top:36px;width:110px;height:110px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 22px rgba(255,201,77,.35)}
+.cloud{position:absolute;width:190px;height:52px;border-radius:30px;background:#fff;opacity:.9;animation:drift 70s linear infinite}
+.cloud::before{content:"";position:absolute;left:44px;top:-34px;width:84px;height:84px;border-radius:50%;background:inherit}
+.cloud.x{top:74px;left:-220px;animation-delay:-28s}.cloud.y{top:190px;left:-220px;scale:.65;animation-delay:-55s;animation-duration:95s}
+@keyframes drift{to{transform:translateX(calc(100vw + 460px))}}
+.hills{position:absolute;left:0;bottom:-1px;width:100%;height:190px}
+@media(max-width:900px){
+  .hero .in{grid-template-columns:1fr;padding-top:44px;gap:30px}
+  .hero .say{padding-block:0}
+  .sun{width:64px;height:64px;top:22px;right:18px;box-shadow:0 0 0 12px rgba(255,201,77,.35)}
+  .cloud.x{top:auto;bottom:400px;scale:.7}.cloud.y,.phero .cloud{display:none}
+  .scene{height:480px;width:min(100%,400px);margin:auto}
+  .scene .a{width:54%;left:16%}.scene .b{width:46%;right:-4%;top:90px}.scene .soc{width:128px;left:-12px}
+  .hills{height:150px}
+}
+
+/* The road */
+.road{position:relative;background:linear-gradient(#e6f6d9,#dff1ff 32%,#fff0d2 66%,#f0e6ff)}
+.road>.in{position:relative;padding-block:84px 60px}
+.lead{max-width:38em;margin-bottom:30px}
+.lead p{font-size:19px;color:var(--soft);margin-top:12px}
+.way{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.way path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.way .bed{stroke:#d9b27a;stroke-width:42}
+.way .top-coat{stroke:#f4dcae;stroke-width:32}
+.way .done{stroke:#ff9f1c;stroke-width:32}
+.way .dash{stroke:#fff;stroke-width:4;stroke-dasharray:14 18}
+.walker{position:absolute;left:0;top:0;width:84px;margin:-92px 0 0 -42px;z-index:2;pointer-events:none;will-change:transform}
+.step{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:210px;align-items:center;padding-block:46px}
+.step .phone{justify-self:center}
+.step:nth-of-type(even) .phone{order:-1}
+
+.say2{font-size:18px;color:var(--soft);margin:12px 0 24px}
+.notes{list-style:none;padding:0;display:grid;gap:16px;counter-reset:n}
+.notes li{counter-increment:n;position:relative;padding-left:50px}
+.notes li::before{content:counter(n);position:absolute;left:0;top:0}
+.notes b{display:block}
+@media(max-width:900px){
+  .way,.walker{display:none}
+  .step{grid-template-columns:1fr;gap:32px;padding-block:44px}
+  .step:nth-of-type(even) .phone{order:0}
+  .step .phone{width:min(82%,300px)}
+  .road>.in{padding-block:56px 40px}
+}
+
+/* Parents */
+.parents{background:var(--night);color:#fff;padding:92px 0 84px;overflow:hidden}
+.parents .lead p{color:#cfdbf2}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px;list-style:none;padding:0}
+.four .phone{width:100%;border-radius:32px;padding:7px;background:#0b1530}
+.four .phone img{border-radius:26px}
+.four h3{font-size:23px;margin:22px 0 6px}
+.four p{font-size:16px;color:#cfdbf2}
+@media(max-width:900px){.four{grid-template-columns:repeat(4,min(68vw,260px));overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 14px;scroll-padding:20px}.four li{scroll-snap-align:start}}
+
+/* Plans */
+.plans{padding:92px 0}
+.trial{margin:32px 0 18px;padding:28px 32px;border-radius:28px;background:#e6f6d9;font-size:19px}
+.trial b{font:800 26px/1.2 Baloo,sans-serif;display:block;color:var(--leaf)}
+.price{display:grid;grid-template-columns:repeat(3,1fr);border-radius:28px;overflow:hidden;color:#fff}
+.price div{padding:30px 32px}
+.price div:nth-child(1){background:var(--sky)}.price div:nth-child(2){background:var(--leaf)}.price div:nth-child(3){background:var(--berry)}
+.price dt{font-weight:600}.price dd{font:800 clamp(32px,3.6vw,46px)/1.2 Baloo,sans-serif}
+.fine{margin-top:20px;color:var(--soft);max-width:46em}
+@media(max-width:700px){.price{grid-template-columns:1fr}.price div{padding:20px 26px}.trial{padding:24px 26px}}
+
+.private{background:#ffe3bd;overflow:hidden}
+.private .in{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,90px);align-items:center;padding-block:70px}
+.private img{width:220px}
+.private p{font-size:19px;margin:14px 0 26px;max-width:36em}
+@media(max-width:700px){.private .in{grid-template-columns:1fr;gap:20px;padding-block:52px}.private img{width:130px}}
+
+/* Policy page */
+.phero{position:relative;background:linear-gradient(#8fd0ff,#d9f0ff);overflow:hidden}
+.phero .in{position:relative;z-index:2;display:grid;grid-template-columns:1.5fr 1fr;gap:50px;align-items:end}
+.phero .txt{padding-block:72px 120px}
+.phero .meta{margin:14px 0 22px;color:#1f3052}
+.phero .key{font-size:clamp(19px,1.9vw,23px);line-height:1.55;font-weight:600;max-width:32em}
+.phero .hold{position:relative;justify-self:center;width:290px;height:430px}
+.phero .phone{position:absolute;bottom:-190px;width:290px;animation:rise .9s var(--ease) both}
+.phero .soc{position:absolute;z-index:2;left:-134px;bottom:14px;width:150px;animation:rise .8s .25s var(--spring) both}
+.phero .hills{height:120px}
+@media(max-width:900px){.phero .in{grid-template-columns:1fr;gap:0}.phero .txt{padding-block:46px 20px}.phero .hold{height:330px;width:250px;left:36px}.phero .phone{width:250px}.phero .soc{width:120px;left:-96px}}
+.glance{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:56px;border-radius:28px;overflow:hidden}
+.glance div{padding:32px 34px}
+.glance div:first-child{background:#e6f6d9}.glance div:last-child{background:#fbe3ef}
+.glance h2{font-size:26px;margin-bottom:10px}
+.glance ul{padding-left:20px;display:grid;gap:6px}
+.doc{padding-bottom:70px}
+.doc section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 48px;padding:42px 0;border-bottom:1px solid var(--line)}
+.doc section:last-child{border:0}
+.doc h2{font-size:29px}
+.doc section>div{display:grid;gap:18px;max-width:42em}
+.doc h3{font-size:21px;margin-bottom:2px}
+.doc ul{padding-left:20px;display:grid;gap:6px}
+@media(max-width:760px){.glance,.doc section{grid-template-columns:1fr}.glance div{padding:26px}.doc section{padding:32px 0}}
+
+footer{background:var(--night);color:#cfdbf2;font-size:16px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;padding-block:28px}
+footer a{color:#fff}
+
+/* Reveal: phones rise, then their pins pop in one by one. Only set up by the script. */
+.up{opacity:0;transform:translateY(60px)}
+.up .pin{transform:scale(0)}
+.up.in-view{opacity:1;transform:none;transition:opacity .6s,transform .9s var(--ease);transition-delay:var(--d,0s)}
+.up.in-view .pin{transform:none;transition:transform .5s var(--spring)}
+.up.in-view .pin:nth-of-type(1){transition-delay:.45s}.up.in-view .pin:nth-of-type(2){transition-delay:.62s}.up.in-view .pin:nth-of-type(3){transition-delay:.79s}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.up,.up .pin{opacity:1;transform:none}}
